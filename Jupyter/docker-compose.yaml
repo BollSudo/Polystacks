@@ -1,0 +1,38 @@
+services:
+  jupyter:
+    container_name: jupyter
+    build: ./docker
+    environment:
+      JUPYTER_TOKEN: ${JUPYTER_TOKEN}
+      UV_PROJECT_ENVIRONMENT: /opt/uv/venv
+      UV_LINK_MODE: copy
+      UV_CACHE_DIR: /tmp/uv-cache
+
+    # develop:
+    #   watch:
+    #     # Sync the working directory with the `/workspace` directory in the container
+    #     - action: sync
+    #       path: .
+    #       target: /workspace
+    #       # Exclude the project virtual environment
+    #       ignore:
+    #         - .venv/
+
+    #     # # Rebuild the image on changes to the `pyproject.toml`
+    #     # - action: rebuild
+    #     #   path: ./pyproject.toml
+
+    volumes:
+      - ./:/jupyter
+      - uv-data:/opt/uv
+    networks:
+      - jupyter-net
+    ports:
+      - "127.0.0.1:8888:8888"
+
+networks:
+  jupyter-net:
+    driver: bridge
+
+volumes:
+  uv-data:
