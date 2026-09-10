@@ -2,6 +2,7 @@ services:
   jupyter:
     container_name: jupyter
     build: ./docker
+    image: jupyter:local
     environment:
       JUPYTER_TOKEN: ${JUPYTER_TOKEN}
       UV_PROJECT_ENVIRONMENT: /opt/uv/venv
