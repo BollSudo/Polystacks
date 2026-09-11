@@ -24,16 +24,47 @@ services:
     #     #   path: ./pyproject.toml
 
     volumes:
-      - ./:/jupyter
+      - ./:/jupyter # disable mount-volumes for production
       - uv-data:/opt/uv
     networks:
       - jupyter-net
+      # - traefik_external
+      
     ports:
-      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:8888:8888" # comment if traefik
+
+
+    # Below configs for production & traefik use
+
+    # restart: on-failure:5
+    # cpus: 1.0
+    # mem_reservation: 512m
+    # mem_limit: 2g
+
+    # healthcheck:
+    #   test: ["CMD-SHELL", "curl -f http://localhost:8888/api || exit 1"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 5
+    #   start_period: 15s
+
+    # labels:
+    #   - "traefik.enable=true"
+    #   - "traefik.http.routers.jupyter.rule=Host(`${SUBDOMAIN:-jupyterlab}.${DOMAIN}.com`)"
+    #   - "traefik.http.routers.jupyter.entrypoints=websecure"
+    #   - "traefik.http.routers.jupyter.tls=true"
+    #   - "traefik.http.routers.jupyter.tls.certresolver=cloudflare"
+    #   - "traefik.http.services.jupyter.loadbalancer.server.port=8888"
+    #   - "traefik.http.middlewares.jupyter-headers.headers.stsSeconds=31536000"
+    #   - "traefik.http.middlewares.jupyter-headers.headers.contentTypeNosniff=true"
+    #   - "traefik.http.routers.jupyter.middlewares=jupyter-headers"
+    #   - "traefik.docker.network=traefik_external"
 
 networks:
   jupyter-net:
     driver: bridge
+#  traefik_external:
+#   external: true
 
 volumes:
   uv-data:
