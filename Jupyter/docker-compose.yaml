@@ -25,6 +25,7 @@ services:
 
     volumes:
       - ./:/jupyter # disable mount-volumes for production
+      # - jupyter-data:/jupyter # enable for production
       - uv-data:/opt/uv
     networks:
       - jupyter-net
@@ -68,3 +69,4 @@ networks:
 
 volumes:
   uv-data:
+  # jupyter-data: # enable for production
