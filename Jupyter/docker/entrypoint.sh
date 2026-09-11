@@ -7,8 +7,8 @@ if [ -f pyproject.toml ]; then
     uv sync
 else
     echo "No pyproject.toml found. Creating uv project for data science..."
-    uv init
-    uv add jupyterlab numpy pandas
+    uv init --name modules
+    uv add jupyterlab numpy pandas matplotlib seaborn
 fi
 
 exec "$@"
