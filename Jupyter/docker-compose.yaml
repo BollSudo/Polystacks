@@ -50,7 +50,7 @@ services:
 
     # labels:
     #   - "traefik.enable=true"
-    #   - "traefik.http.routers.jupyter.rule=Host(`${SUBDOMAIN:-jupyterlab}.${DOMAIN}.com`)"
+    #   - "traefik.http.routers.jupyter.rule=Host(`${SUBDOMAIN:-jupyterlab}.${DOMAIN}`)"
     #   - "traefik.http.routers.jupyter.entrypoints=websecure"
     #   - "traefik.http.routers.jupyter.tls=true"
     #   - "traefik.http.routers.jupyter.tls.certresolver=cloudflare"
