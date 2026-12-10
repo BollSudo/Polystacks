@@ -1,0 +1,3 @@
+A simple skeleton for a Raylib project in C, using CMake as a build tool...
+
+*Made with 💙 by Boll*
